@@ -1,0 +1,11 @@
+{
+  "name": "qingxu-local",
+  "plugins": [
+    {
+      "name": "qingxu-handoff",
+      "source": {"source": "local", "path": "./plugins/qingxu-handoff"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

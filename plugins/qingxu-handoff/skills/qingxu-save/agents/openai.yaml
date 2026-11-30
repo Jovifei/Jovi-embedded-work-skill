@@ -1,0 +1,6 @@
+interface:
+  display_name: "保存交接"
+  short_description: "直接把当前聊天的目标、进展和下一步保存为短交接，供同项目新聊天读取"
+  default_prompt: "使用 $qingxu-handoff:qingxu-save 保存当前聊天交接，并给我新聊天的接续入口。"
+policy:
+  allow_implicit_invocation: false
