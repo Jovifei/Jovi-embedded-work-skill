@@ -1,0 +1,41 @@
+name: Qingxu handoff distribution
+
+on:
+  pull_request:
+    paths:
+      - "plugins/qingxu-handoff/**"
+      - ".agents/plugins/marketplace.json"
+      - "install/plugins/**"
+      - "docs/qingxu-handoff/**"
+      - "tests/test_qingxu_handoff_distribution.py"
+      - ".gitattributes"
+      - ".github/workflows/qingxu-handoff.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Isolate test output
+        shell: pwsh
+        run: |
+          $testTemp = Join-Path "${{ github.workspace }}" ".test-tmp"
+          New-Item -ItemType Directory -Path $testTemp -Force | Out-Null
+          "TEMP=$testTemp" >> $env:GITHUB_ENV
+          "TMP=$testTemp" >> $env:GITHUB_ENV
+          "TMPDIR=$testTemp" >> $env:GITHUB_ENV
+          "PYTHONDONTWRITEBYTECODE=1" >> $env:GITHUB_ENV
+          "PYTHONUTF8=1" >> $env:GITHUB_ENV
+      - name: Verify version, payload and real CLI flow
+        run: python -B -m unittest discover -s tests -p test_qingxu_handoff_distribution.py -v

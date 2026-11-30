@@ -1,0 +1,6 @@
+interface:
+  display_name: "继续上次"
+  short_description: "读取当前项目的已保存交接，核对工作区后继续原任务，无需重新填写目标"
+  default_prompt: "使用 $qingxu-handoff:qingxu-resume 读取当前项目的交接并继续上次任务。"
+policy:
+  allow_implicit_invocation: false

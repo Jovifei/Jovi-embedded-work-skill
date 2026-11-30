@@ -2,6 +2,14 @@
 
 版本号写在各 skill 的 `SKILL.md` 文首 `**Version:**` 或对应版本声明，以及本文件。README「当前版本」表应与之一致。
 
+## 2026-11-30：收录轻续Codex交接插件
+
+| Skill | 从 | 到 | 说明 |
+|---|---|---|---|
+| qingxu-handoff | 本库未收录 | **0.1.2**（分发修订1） | 原有效载荷和ZIP保持字节一致；手动保存/接续，完整指令自带准确项目/工作树与文件路径。 |
+
+新增[安装与更新说明](docs/qingxu-handoff/README.md)、[来源/版本清单](docs/qingxu-handoff/versions/0.1.2.json)、完整安装包与Windows/Linux分发验证。原仓库固定源码c6c490f、Tagqingxu-plugin-v0.1.2；本库Tagqingxu-handoff-v0.1.2随PR合入main生效。既有其他技能和本机插件安装状态不变。变更编号[QX-20261130-SKILL-01](docs/变更记录/QX-20261130-SKILL-01.md)。
+
 ## 2026-11-25：通用原则纠偏
 
 | Skill | 从 | 到 | 说明 |
