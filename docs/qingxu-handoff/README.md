@@ -1,6 +1,6 @@
 # 轻续交接 · Codex个人工作插件
 
-当前版本 **0.1.2**，个人技能库分发修订 **1**（2026-11-30）。插件版本以[plugin.json](../../plugins/qingxu-handoff/plugin.json)为准；来源、文件哈希和发布身份见[版本清单](versions/0.1.2.json)。
+当前版本 **0.1.3**，个人技能库分发修订 **1**（2026-12-06）。插件版本以[plugin.json](../../plugins/qingxu-handoff/plugin.json)为准；来源、文件哈希和发布身份见[版本清单](versions/0.1.3.json)。
 
 ## 做什么与怎么用
 
@@ -14,7 +14,7 @@
 
 ## 下载与安装
 
-[下载0.1.2完整插件ZIP](../../install/plugins/Qingxu-Handoff-0.1.2-Codex-Plugin.zip)，21,231字节，SHA-256 `87a07e69deacd3ad244e74e766cded38682df39f513e3dbfc643e1e621af2751`。完整解压后，解压根目录就是marketplace根；也可以直接使用本仓库根目录。
+[下载0.1.3完整插件ZIP](../../install/plugins/Qingxu-Handoff-0.1.3-Codex-Plugin.zip)，21,750字节，SHA-256 `1f71adfdfdb09226165e6b4aeecaa99894250a798b5626972262ab6a56d99562`。完整解压后，解压根目录就是marketplace根；也可以直接使用本仓库根目录。
 
 需要支持plugin命令的Codex及Python3.11+标准库。Windows默认保存到 `E:/AI_Tools/Codex/data/qingxu-handoff`，没有E盘时不能直接使用此默认部署；其他平台默认 `~/.local/share/qingxu-handoff`，实机未验。不自动下载Python。
 
@@ -32,6 +32,7 @@
 
 ## 版本与后续更新
 
+- 0.1.3：Windows显示路径使用E:/形式；保存以代码块返回，接续不把外层Markdown续行当作路径。上游本轮28项Windows回归和已安装原生Codex合成临时会话真实read/随机标记通过，原文件完整。
 - 0.1.2：完整接续指令自动携带已验证的项目/工作树和文件路径，父目录误读仍拒绝。
 - 0.1.1：关闭自动匹配，只在明确调用时保存/读取，不按聊天轮数推断上限。
 - 0.1.0：初始保存/读回/跨项目隔离流程。以上历史来自原项目，不代表本仓库重跑了所有真实模型用例。
@@ -40,6 +41,8 @@
 
 本库验证命令：`python -m unittest discover -s tests -p test_qingxu_handoff_distribution.py -v`。检查ZIP/源码/版本清单一致，并在合成目录实跑save→从父cwd按回执读取工作树→父路径拒绝；CI覆盖Windows/Linux。测试不扫描真实聊天或读取凭据。原项目0.1.2的26项回归和真实旧文件只读证据见[上游验收](https://github.com/Jovifei/Token_dishboard_codex/blob/c6c490f07fae23fa1568408a2ae32a50dcebb0e5/docs/verification/qingxu-plugin-0.1.2/README.md)。本轮未额外运行真实模型新聊天。
 
-正式提交记录见[变更记录](../变更记录/QX-20261130-SKILL-01.md)，个人仓库固定Tag为 `qingxu-handoff-v0.1.2`，随本次PR合入默认分支生效。
+当前[变更记录](../变更记录/QX-20261206-SKILL-01.md)，个人仓库固定Tag为 `qingxu-handoff-v0.1.3`，随本次PR合入默认分支生效。
 
 2026-11-30本机个人仓库回归：运行20项，19通过、1项原有Windows平台条件跳过，新增3项全通过；独立只读复核未发现确定阻断。CI结果以收录PR的精确提交为准，不把声明的CI配置当运行成功。
+
+0.1.3源码及真实模型验收见[上游固定提交](https://github.com/Jovifei/Token_dishboard_codex/tree/e298be1e6a95ef6973960bd58860769012ef35c1/docs/verification/qingxu-plugin-0.1.3)。本库不额外调用模型；仅分发和实际脚本CLI复验。旧版[0.1.2清单](versions/0.1.2.json)与ZIP保留，不覆盖同名历史产物。

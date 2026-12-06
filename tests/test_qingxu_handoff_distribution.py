@@ -11,7 +11,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/qingxu-handoff"
-RELEASE = ROOT / "docs/qingxu-handoff/versions/0.1.2.json"
+VERSION = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))["version"]
+RELEASE = ROOT / f"docs/qingxu-handoff/versions/{VERSION}.json"
 
 
 class QingxuDistributionTests(unittest.TestCase):
@@ -60,9 +61,11 @@ class QingxuDistributionTests(unittest.TestCase):
 
     def test_parent_cwd_resumes_exact_worktree_from_complete_prompt(self):
         saved = self.save()
-        paths = [json.loads(line.split("：", 1)[1]) for line in saved["resume_prompt"].splitlines()
+        copied = saved["resume_prompt"].replace("\\\\", "\\\\\\").replace("\n", "\\\n")
+        paths = [json.JSONDecoder().raw_decode(line.split("：", 1)[1])[0] for line in copied.splitlines()
                  if "（JSON字符串）：" in line]
-        self.assertEqual(paths, [str(self.worktree.resolve()), saved["file"]])
+        self.assertEqual([Path(p) for p in paths], [self.worktree.resolve(), Path(saved["file"])])
+        self.assertEqual(paths[0], self.worktree.resolve().as_posix())
         file = Path(paths[1])
         before, mtime = file.read_bytes(), file.stat().st_mtime_ns
         code, loaded = self.cli("read", "--project", paths[0], "--file", paths[1])

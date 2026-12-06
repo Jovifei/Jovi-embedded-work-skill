@@ -54,9 +54,9 @@ def summary_text(raw):
 
 
 def resume_prompt(project_path, file_path):
-    """Complete copyable new-chat message; both paths stay JSON strings."""
-    project_arg = json.dumps(str(project_path), ensure_ascii=False)
-    file_arg = json.dumps(str(file_path), ensure_ascii=False)
+    """Copyable message with slash paths, avoiding Markdown backslash escaping."""
+    project_arg = json.dumps(Path(project_path).as_posix(), ensure_ascii=False)
+    file_arg = json.dumps(Path(file_path).as_posix(), ensure_ascii=False)
     return (
         "使用 $qingxu-handoff:qingxu-resume 继续原任务。\n"
         f"唯一项目/工作树执行目录（JSON字符串）：{project_arg}\n"

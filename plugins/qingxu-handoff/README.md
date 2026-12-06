@@ -26,7 +26,7 @@ CLI 注册和安装后，在新聊天检查是否能选择「保存交接」「�
 
 ## 使用
 
-1. 在旧聊天可靠触发方式：手动在技能列表选择「保存交接」（`qingxu-save`），或发送完整命令 `$qingxu-handoff:qingxu-save`。仅输入「保存交接」这类文字只是提醒，不会自动保存。Codex 整理目标、进展、证据和下一步，保存并读回；回复文件路径和回执中的 `resume_prompt`（完整可复制，含 `$qingxu-handoff:qingxu-resume`、作为唯一执行目录的确切项目/工作树路径、确切文件路径，以及不得用默认 cwd 或父目录替代的说明，两项路径为 JSON 字符串）。
+1. 在旧聊天可靠触发方式：手动在技能列表选择「保存交接」（`qingxu-save`），或发送完整命令 `$qingxu-handoff:qingxu-save`。仅输入「保存交接」这类文字只是提醒，不会自动保存。Codex 整理目标、进展、证据和下一步，保存并读回；回复文件路径和回执中的 `resume_prompt`（完整可复制，含 `$qingxu-handoff:qingxu-resume`、作为唯一执行目录的确切项目/工作树路径、确切文件路径，以及不得用默认 cwd 或父目录替代的说明，两项路径为 JSON 字符串，Windows使用`E:/...`避免复制时反斜杠被重复转义）。
 2. 自己打开同项目新聊天，把旧聊天给出的 `resume_prompt` 整段发过去；不要手写、缩写或改路径。
 3. 新聊天按 `resume_prompt` 中 JSON 字符串解析出的确切项目/工作树目录执行，不用默认 cwd 或父目录替代；用户在本条消息另给绝对工作树且核对一致时以该目录为准，明显不匹配则停止。检查摘要完整性后继续原任务。也可只输入 `$qingxu-handoff:qingxu-resume`；存在多份交接时会先让你选择来源，不擅自接最近的其他任务。
 
@@ -38,7 +38,7 @@ Windows 默认交接目录：`E:\AI_Tools\Codex\data\qingxu-handoff\<项目目�
 
 ## 验证范围
 
-仓库测试：`python -m unittest discover -s tests -p test_handoff_plugin.py -v`。实际结果见仓库 `docs/verification/qingxu-plugin-0.1.0/README.md`。
+仓库测试：`python -m unittest discover -s tests -p test_handoff_plugin.py -v`。当前结果见仓库 `docs/verification/qingxu-plugin-0.1.3/README.md`；0.1.0真实核心验收保留为历史证据。
 
 隔离合成文件流程、CLI 安装识别、当前聊天生成摘要、真实新聊天读取并执行，是四个不同层级。未完成的层级不能用文件测试替代。旧版系统缩放与隔离登录验收继续暂缓；插件不含 GUI。
 
