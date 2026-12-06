@@ -4,13 +4,13 @@
 
 专为嵌入式 C 工程（GD32/STM32/ESP32 + FreeRTOS + Modbus/CAN/UART）设计，开箱即用。
 
-## 当前版本（2026-11-30）
+## 当前版本（2026-12-06）
 
 版本号以各 skill 目录 `SKILL.md` 文首 `**Version:**`（或 `VERSION` 文件）为准；Codex插件以自己的 `plugin.json` 为准；本表必须与之同步。明细见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ### 轻续上下文交接（Codex插件）
 
-[轻续交接0.1.2：安装、使用与更新](docs/qingxu-handoff/README.md) · [下载完整插件ZIP](install/plugins/Qingxu-Handoff-0.1.2-Codex-Plugin.zip) · [源码](plugins/qingxu-handoff/) · [版本和来源清单](docs/qingxu-handoff/versions/0.1.2.json)。
+[轻续交接0.1.3：安装、使用与更新](docs/qingxu-handoff/README.md) · [下载完整插件ZIP](install/plugins/Qingxu-Handoff-0.1.3-Codex-Plugin.zip) · [源码](plugins/qingxu-handoff/) · [版本和来源清单](docs/qingxu-handoff/versions/0.1.3.json)。
 
 旧聊明确调用保存，新聊原样粘贴返回的完整接续指令；自动携带准确项目/工作树和文件路径，不展示Token用量、不自动触发交接。它是Codex插件，需要完整插件目录或ZIP，不能仅复制某一个SKILL.md作为独立安装。
 
@@ -46,7 +46,7 @@
 
 | Skill | 版本 | 一句话 |
 |---|---|---|
-| `qingxu-handoff`（Codex插件） | **0.1.2** | 手动保存/接续，指令自动携带准确工作树 |
+| `qingxu-handoff`（Codex插件） | **0.1.3** | 手动保存/接续，指令自动携带准确工作树 |
 | `project-init` | 未编号 | 工程工具链一键 init |
 | `update-project-docs` | **V1.1.0** | 文档 bootstrap + Full Refresh |
 | `clangd_init` | **V1.1.1** | clangd 跳转与 Ctrl+S 格式化 |
@@ -68,7 +68,7 @@
 
 ```
 jovi-embedded-work/
-├── plugins/qingxu-handoff/    # Codex交接插件（0.1.2，完整目录安装）
+├── plugins/qingxu-handoff/    # Codex交接插件（0.1.3，完整目录安装）
 ├── install/plugins/          # 带版本号的完整插件ZIP
 ├── project-init/              # 一键初始化工程工具链
 ├── update-project-docs/       # 文档 bootstrap + 日常维护（V1.1.0）

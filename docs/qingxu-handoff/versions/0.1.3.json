@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "plugin_name": "qingxu-handoff",
+  "version": "0.1.3",
+  "distribution_revision": 1,
+  "upstream_repository": "https://github.com/Jovifei/Token_dishboard_codex",
+  "upstream_commit": "e298be1e6a95ef6973960bd58860769012ef35c1",
+  "upstream_payload_commit": "e298be1e6a95ef6973960bd58860769012ef35c1",
+  "upstream_tag": "qingxu-plugin-v0.1.3",
+  "personal_repository_tag": "qingxu-handoff-v0.1.3",
+  "package": {
+    "path": "install/plugins/Qingxu-Handoff-0.1.3-Codex-Plugin.zip",
+    "bytes": 21750,
+    "sha256": "1f71adfdfdb09226165e6b4aeecaa99894250a798b5626972262ab6a56d99562"
+  },
+  "payload_sha256": {
+    "plugins/qingxu-handoff/plugin.json": "07b89ae8d3e61d9c77e70d1fe301964c479532ffc8642a7f9060f805368e281d",
+    "plugins/qingxu-handoff/README.md": "7245c25c4390d42a8d55648c071110bda466bd0d0c72aeea546ac0031d479827",
+    "plugins/qingxu-handoff/scripts/handoff.py": "8c9fd778c53d091e630db4960f9cf5f1bc31ae511df64e5d71b52630a800fa6f",
+    "plugins/qingxu-handoff/scripts/sync.py": "6ac5be6ed34f6885329843ce0f6f0cafbc9cfcd15218b94f2a669d865b124bd8",
+    "plugins/qingxu-handoff/skills/qingxu-save/SKILL.md": "14685d3d88533bb5dd8305d704882e8f9156a93e8d4dde77fe83d1e33c257cff",
+    "plugins/qingxu-handoff/skills/qingxu-save/agents/openai.yaml": "bfea074c0cf8d8874dabb9ccfb787adbb0d79cfb61b4f36bf5a5ab80b1f906c7",
+    "plugins/qingxu-handoff/skills/qingxu-resume/SKILL.md": "4611db883d8b31c19e2e18ea32a70ecf2650a5eca6c03b4bb6001c039c2cf87d",
+    "plugins/qingxu-handoff/skills/qingxu-resume/agents/openai.yaml": "4557d11ed0fe3a9bf56c115dbaa4fdc02eecf5e1a7552d88101256514858253c",
+    ".agents/plugins/marketplace.json": "504e45a21192ce114fdf4e6420fa02e308697344ada843540f1227db54cffb3d",
+    "plugins/qingxu-handoff/LICENSE": "17772b345f80d4c4c6195b19108c1e6b69dd434209c7f9a4dfe9c547600dff76"
+  }
+}
